@@ -1,0 +1,25 @@
+function hasTwoCubeSums(n) {
+    const ways = [];
+    const max = Math.floor(Math.cbrt(n)) + 1;
+    
+    for (let a = 1; a < max; a++) {
+        for (let b = a + 1; b < max; b++) {
+            if (a*a*a + b*b*b === n) {
+                ways.push([a, b]);
+            }
+        }
+    }
+    
+    if (ways.length < 2) return false;
+    
+    for (let i = 0; i < ways.length; i++) {
+        for (let j = i + 1; j < ways.length; j++) {
+            const [a1, b1] = ways[i];
+            const [a2, b2] = ways[j];
+            if (a1 !== a2 && a1 !== b2 && b1 !== a2 && b1 !== b2) {
+                return true;
+            }
+        }
+    }
+    return false;
+}

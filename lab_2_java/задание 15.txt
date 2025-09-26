@@ -1,0 +1,33 @@
+function howManyTimes(time1, time2) {
+  const start = new Date(time1);
+  const end = new Date(time2);
+  let count = 0;
+
+  // Начнем с ближайшего часа перед start
+  let t = new Date(start.getFullYear(), start.getMonth(), start.getDate(), start.getHours(), 0, 0);
+
+  while (t < end) {
+    // Удары в начале часа
+    let hour = t.getHours() % 12;
+    let strikes = hour === 0 ? 12 : hour;
+
+    for (let i = 0; i < strikes; i++) {
+      let strikeTime = new Date(t.getTime() + i * 1000);
+      if (strikeTime >= start && strikeTime < end) {
+        count++;
+      }
+    }
+
+    // Удар в половину часа
+    let halfHour = new Date(t.getTime());
+    halfHour.setMinutes(30, 0, 0);
+    if (halfHour >= start && halfHour < end) {
+      count++;
+    }
+
+    // Переходим к следующему часу
+    t.setHours(t.getHours() + 1, 0, 0, 0);
+  }
+
+  return count;
+}

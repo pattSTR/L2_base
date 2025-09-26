@@ -1,0 +1,9 @@
+function ipv4Parser(ip, subnet) {
+    const ipOctets = ip.split('.').map(Number);
+    const subnetOctets = subnet.split('.').map(Number);
+    
+    const networkOctets = ipOctets.map((octet, i) => octet & subnetOctets[i]);
+    const hostOctets = ipOctets.map((octet, i) => octet & ~subnetOctets[i]);
+    
+    return [networkOctets.join('.'), hostOctets.join('.')];
+}
